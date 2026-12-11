@@ -1,0 +1,18 @@
+# CHIMERA-Stimme (MIT, github.com/jamesondh/chimera-vocal-synth) als statische Bibliothek für NIOnode.
+# Bauen: Tools/build-chimera.sh (erzeugt ChimeraFFI.xcframework)
+[workspace]
+resolver = "3"
+members = ["chimera", "chimera-ffi"]
+
+[workspace.package]
+version = "0.2.2"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+# Fehler in der Planung (Hauptthread) werden aufgefangen statt die App zu beenden
+panic = "unwind"
+debug = false
